@@ -1,0 +1,165 @@
+
+
+
+
+
+/*login form*/
+.centerlog{
+    display: flex;
+    margin-left: 8.1in;
+    align-items: center;
+    height: 100vh;
+}
+
+/*login button*/
+.button-container{
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    padding: 5px;
+}
+.button-container button{
+    background-color: rgb(138, 138, 138);
+    color: antiquewhite;
+    padding: 5px 12px;
+}
+
+.button-container :hover{        
+    background-color: #252525;
+    color: antiquewhite;
+
+}
+
+
+.centerlog label{
+    color: rgb(255, 255, 255);
+    text-shadow: 3px 3px 3px black;
+    text-align: center;
+}
+
+.centerlog form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1); /* Semi-transparent background */
+    backdrop-filter: blur(10px); /* Blur effect */
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #ffffff;
+    width: 300px; /* Set the width of the blurred background */
+    height: auto; /* Set the height of the blurred background */
+    max-width: 90%; /* Ensure it doesn't exceed the viewport width */
+    box-sizing: border-box; /* Include padding and border in the element's total width and height */
+    margin-bottom: 300px;
+}
+
+span :hover{
+    color: aqua;
+}
+span{
+    color: rgb(255, 254, 252);
+}
+
+/*home page*/
+.homeh{
+    text-align: center;
+}
+body{
+    background-color: #dce5ff;
+}
+/*header*/
+#headerh {
+    background-image: url(headback.jpg);
+    background-size: 2000px 500px;
+    padding: 75px;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+#headerh h1{
+    text-align: center;
+    font-family: 'Times New Roman', Times, serif;
+    color: white;
+    text-shadow: 3px 3px 3px black;
+    font-size: 5em;
+}
+/*navbar*/
+nav{
+    background-color: rgb(41, 41, 41);
+    padding: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+nav a{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    color: white;
+    text-decoration: none;
+    text-decoration-line: none;
+    padding: 10px;
+    text-align: center;
+    
+}
+nav a:hover{
+    background-color: #616161;
+    padding: 10x;
+}
+/*main body*/
+.main{
+    background-color: rgb(226, 223, 223);
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    margin-top: 20px;
+    border: #252525;
+}
+/*home main*/
+.main h2{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 4em;
+    text-align: center;
+
+}
+.main p{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    margin-left: 180px;
+
+}
+.main video{
+    margin-left: 45px;
+}
+
+/*about main*/
+.aboutpage h1{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 4em;
+    text-align: center;
+}
+
+.aboutpage p{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    text-align: center;
+    padding-left: 350px;
+    padding-right: 550px;
+    text-align: justify;
+    
+}
+.aboutpage h3{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    text-align: center;
+    font-size: 2em;
+}
+
+
+
+
+/*footer*/
+#foot{
+    background-color: rgb(41, 41, 41);
+}
+#foot p{
+    color: white;
+    text-align: center;
+    padding: 30px;
+}

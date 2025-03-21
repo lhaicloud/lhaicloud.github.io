@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="design.css">
+    <style>
+        body{
+            background-image: url(login\ back.jpg);
+            background-size: cover;
+            background-repeat: no-repeat;
+            overflow: hidden;
+
+        }
+        
+    </style>
+</head>
+
+
+<div>
+    <img src="lnhslogo.png"> 
+</div>
+
+
+<body>
+    
+<div class="centerlog">
+     <form>
+        <break>
+        
+            <label for="uname" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Username:</label><br>
+            <input type="text" id="uname" name="uname" required><br><br>
+                
+            <label for="pword" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">Password:</label><br>
+            <input type="password" id="pword" name="pword" required><br><br>
+       
+
+        <div id="rolepick">
+            <label for="role">Role:</label>
+            <select name="role" id="role">
+                <option value="admin">Admin</option>
+                <option value="teacher">Teacher</option>
+                <option value="student">Student</option>
+            </select>
+        </div>
+        
+        <div class="button-container">
+
+            <button type="submit" onclick="window.location.href='home.html'; return false;">Login</button>
+        </div>
+    </form>
+
+    <span>Don't have an account? <a href="register.html">Register</a></span>
+
+</div>
+
+
+</body>
+</html>
