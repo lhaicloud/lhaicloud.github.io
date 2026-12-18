@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RingBack: every missed call gets a text back in under a minute</title>
+<meta name="description" content="RingBack texts back missed callers and web-form leads for plumbers, electricians and cleaners, asks what the job is, and books a callback.">
+<style>
+  :root{--ink:#0f1f2e;--muted:#4b5b6b;--line:#e3e8ee;--bg:#ffffff;--soft:#f4f7fa;--brand:#0b6e4f;--brand-dark:#08543c;--accent:#ffb703;--bubble-in:#e9eef3;--bubble-out:#0b6e4f}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+  header.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.02em}
+  .logo .mark{width:28px;height:28px;border-radius:8px;background:var(--brand);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:15px}
+  .nav nav{display:none;gap:22px;font-size:15px}
+  .nav nav a{text-decoration:none;color:var(--muted)}
+  .btn{display:inline-block;padding:13px 20px;border-radius:10px;font-weight:700;text-decoration:none;font-size:16px;border:2px solid transparent;text-align:center}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:hover{background:var(--brand-dark)}
+  .btn-ghost{border-color:var(--line);color:var(--ink);background:#fff}
+  .btn-sm{padding:8px 14px;font-size:14px;border-radius:8px}
+  .placeholder-note{display:inline-block;margin-top:8px;font-size:12px;color:#8a5a00;background:#fff4d6;border:1px dashed #d9a400;border-radius:6px;padding:2px 8px}
+  section{padding:56px 0}
+  h1{font-size:36px;line-height:1.12;letter-spacing:-.025em;margin:0 0 16px}
+  h2{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin:0 0 12px}
+  h3{font-size:18px;margin:0 0 6px}
+  p{margin:0 0 12px}
+  .lead{font-size:18px;color:var(--muted)}
+  .eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);margin-bottom:10px}
+  .hero{padding:40px 0 48px;background:linear-gradient(180deg,#f1f8f5 0%,#ffffff 100%)}
+  .hero-grid{display:grid;gap:36px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+  .cta-row .btn{flex:1 1 180px}
+  .fine{font-size:14px;color:var(--muted);margin-top:12px}
+  .for{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .for span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:14px;color:var(--muted)}
+  /* phone mockup */
+  .phone{width:100%;max-width:330px;margin:0 auto;border:10px solid #14212e;border-radius:36px;background:#fff;overflow:hidden;box-shadow:0 18px 40px rgba(15,31,46,.18)}
+  .phone .top{background:#f7f9fb;border-bottom:1px solid var(--line);padding:14px 16px 10px;text-align:center}
+  .phone .top .who{font-weight:700;font-size:15px}
+  .phone .top .sub{font-size:12px;color:var(--muted)}
+  .chat{padding:14px 12px 18px;display:flex;flex-direction:column;gap:8px;background:#fff;min-height:420px}
+  .msg{max-width:82%;padding:9px 12px;border-radius:16px;font-size:14px;line-height:1.4}
+  .msg.in{align-self:flex-start;background:var(--bubble-in);border-bottom-left-radius:5px}
+  .msg.out{align-self:flex-end;background:var(--bubble-out);color:#fff;border-bottom-right-radius:5px}
+  .stamp{align-self:center;font-size:11px;color:#8a97a3;margin:4px 0}
+  .summary{margin:6px 12px 14px;border:1px solid var(--line);border-radius:12px;background:#fffbea;padding:10px 12px;font-size:13px}
+  .summary b{display:block;margin-bottom:2px}
+  .mock-label{text-align:center;font-size:12px;color:var(--muted);margin-top:10px}
+  .soft{background:var(--soft)}
+  .stats{display:grid;gap:14px;margin-top:22px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+  .stat .num{font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--brand)}
+  .stat p{margin:6px 0 6px}
+  .src{font-size:13px;color:var(--muted)}
+  .src a{color:var(--brand)}
+  .steps{display:grid;gap:16px;margin-top:22px;counter-reset:s}
+  .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+  .step .n{width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+  .demo-grid{display:grid;gap:30px;align-items:center}
+  .checks{list-style:none;padding:0;margin:16px 0 0}
+  .checks li{padding-left:28px;position:relative;margin-bottom:10px}
+  .checks li:before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;background:var(--brand)}
+  .checks li:after{content:"";position:absolute;left:5px;top:10px;width:5px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .plans{display:grid;gap:16px;margin-top:22px}
+  .plan{border:1px solid var(--line);border-radius:16px;padding:22px;background:#fff;display:flex;flex-direction:column}
+  .plan.featured{border:2px solid var(--brand)}
+  .plan .tag{align-self:flex-start;font-size:12px;font-weight:700;background:#e6f4ee;color:var(--brand-dark);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+  .price{font-size:38px;font-weight:800;letter-spacing:-.02em}
+  .price small{font-size:15px;font-weight:500;color:var(--muted)}
+  .aud{font-size:14px;color:var(--muted);margin-bottom:10px}
+  .plan ul{padding-left:18px;margin:6px 0 18px;color:var(--muted)}
+  .plan li{margin-bottom:6px}
+  .plan .btn{margin-top:auto}
+  details{border-bottom:1px solid var(--line);padding:14px 0}
+  details summary{font-weight:700;cursor:pointer;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  details summary::-webkit-details-marker{display:none}
+  details summary:after{content:"+";color:var(--brand);font-weight:800}
+  details[open] summary:after{content:"–"}
+  details p{color:var(--muted);margin:10px 0 0}
+  .final{background:var(--ink);color:#fff;text-align:center}
+  .final p{color:#c9d3dc}
+  .final .placeholder-note{background:#2a3a4a;color:#ffd166;border-color:#6b5a1e}
+  footer{padding:28px 0;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+  footer a{color:var(--muted)}
+  @media (min-width:820px){
+    .nav nav{display:flex}
+    section{padding:80px 0}
+    h1{font-size:54px}
+    h2{font-size:36px}
+    .hero{padding:64px 0 72px}
+    .hero-grid{grid-template-columns:1.15fr .85fr;align-items:center}
+    .cta-row .btn{flex:0 0 auto}
+    .stats{grid-template-columns:repeat(3,1fr)}
+    .steps{grid-template-columns:repeat(3,1fr)}
+    .demo-grid{grid-template-columns:1fr 1fr}
+    .plans{grid-template-columns:repeat(3,1fr)}
+  }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="mark">&#8630;</span>RingBack</a>
+    <nav>
+      <a href="#problem">Why it matters</a>
+      <a href="#how">How it works</a>
+      <a href="#demo">Demo</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#TRIAL_LINK_PLACEHOLDER">Start free trial</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">For plumbers, electricians &amp; cleaners</span>
+        <h1>Missed the call? RingBack texts them back in under a minute.</h1>
+        <p class="lead">When you're on a job and can't pick up, RingBack sends the caller a friendly text, asks what the job is, where it is and how urgent, then books a callback. You get a short summary on your phone.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#TRIAL_LINK_PLACEHOLDER">Start free trial</a>
+          <a class="btn btn-ghost" href="#DEMO_LINK_PLACEHOLDER">Book a demo</a>
+        </div>
+        <div><span class="placeholder-note">Placeholder links: connect to sign-up and demo booking before launch</span></div>
+        <p class="fine">No new phone number for your customers to learn. Keep your existing business number.</p>
+        <div class="for"><span>Plumbers</span><span>Electricians</span><span>Cleaners</span><span>Australia</span><span>UK</span><span>US</span></div>
+      </div>
+      <div>
+        <div class="phone" aria-label="Example text conversation">
+          <div class="top"><div class="who">Harbour City Plumbing</div><div class="sub">Text message</div></div>
+          <div class="chat">
+            <div class="stamp">Missed call, 2:14 PM</div>
+            <div class="msg out">Hi, it's Harbour City Plumbing. Sorry we missed your call! What do you need help with?</div>
+            <div class="msg in">Kitchen sink is leaking under the cupboard</div>
+            <div class="msg out">Got it. What's the suburb, and is water still running?</div>
+            <div class="msg in">Marrickville. I've turned it off at the valve</div>
+            <div class="msg out">Thanks. Jake can call you back within the hour. Reply YES to confirm, or tell us a better time.</div>
+            <div class="msg in">YES</div>
+            <div class="msg out">You're booked for a callback. Reply STOP to opt out.</div>
+          </div>
+        </div>
+        <p class="mock-label">Example conversation with a fictional business.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="problem" class="soft">
+    <div class="wrap">
+      <span class="eyebrow">The problem</span>
+      <h2>You can't answer the phone from under a sink.</h2>
+      <p class="lead">When a customer can't reach you, many just call the next business on the list. Every missed call or slow reply to a web enquiry can be a lost job.</p>
+      <div class="stats">
+        <div class="stat">
+          <div class="num">52%</div>
+          <p>of calls to home services businesses are answered by a person, according to Invoca's 2026 benchmarks.</p>
+          <div class="src">Source: <a href="https://www.invoca.com/reports/the-invoca-home-services-lead-conversion-benchmarks-report-2026" rel="noopener">Invoca Home Services Lead Conversion Benchmarks 2026</a></div>
+        </div>
+        <div class="stat">
+          <div class="num">23%</div>
+          <p>of 2,241 US companies audited never responded to a web-form test lead at all.</p>
+          <div class="src">Source: <a href="https://hbr.org/2011/03/the-short-life-of-online-sales-leads" rel="noopener">Harvard Business Review, "The Short Life of Online Sales Leads"</a></div>
+        </div>
+        <div class="stat">
+          <div class="num">7&times;</div>
+          <p>Firms that tried to contact a lead within an hour were nearly seven times as likely to qualify it as those that waited longer.</p>
+          <div class="src">Source: <a href="https://hbr.org/2011/03/the-short-life-of-online-sales-leads" rel="noopener">Harvard Business Review, "The Short Life of Online Sales Leads"</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <span class="eyebrow">How it works</span>
+      <h2>Set it up once. It answers when you can't.</h2>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>A call goes unanswered</h3><p>Set your phone to forward unanswered calls to your RingBack number, or point your website form at RingBack. Setup takes minutes.</p></div>
+        <div class="step"><div class="n">2</div><h3>RingBack texts back fast</h3><p>Within about a minute, the customer gets a text from your business. The assistant asks what the job is, where it is and how urgent.</p></div>
+        <div class="step"><div class="n">3</div><h3>You get a ready lead</h3><p>The customer confirms a callback time or uses your booking link. You get a short summary by text or email with the job details.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" class="soft">
+    <div class="wrap demo-grid">
+      <div>
+        <span class="eyebrow">See it in action</span>
+        <h2>A missed call becomes a booked callback.</h2>
+        <p class="lead">The conversation sounds like your business, asks only what you need, and hands the lead to you.</p>
+        <ul class="checks">
+          <li>Replies in your business name</li>
+          <li>Captures job, location and urgency</li>
+          <li>Flags urgent jobs so you can call first</li>
+          <li>Sends you a summary as soon as the lead is qualified</li>
+          <li>Honours STOP opt-outs automatically</li>
+        </ul>
+        <div class="summary" style="margin:18px 0 0">
+          <b>Owner summary (sent to you)</b>
+          New lead: kitchen sink leak, Marrickville. Water turned off at valve. Wants a callback within the hour. Reply YES received 2:17 PM.
+        </div>
+      </div>
+      <div>
+        <div class="phone" aria-label="Demo text conversation">
+          <div class="top"><div class="who">Bright Spark Electrical</div><div class="sub">Text message</div></div>
+          <div class="chat">
+            <div class="stamp">Web form received, 7:42 PM</div>
+            <div class="msg out">Hi Sam, thanks for contacting Bright Spark Electrical. What electrical work do you need?</div>
+            <div class="msg in">Half the house has no power, fuse keeps tripping</div>
+            <div class="msg out">Sorry to hear that. What's the postcode, and is anything sparking or smelling burnt?</div>
+            <div class="msg in">LS6. No sparks, just keeps tripping</div>
+            <div class="msg out">Thanks. Pick a callback time here: [your booking link]</div>
+            <div class="msg in">Booked 8am tomorrow</div>
+            <div class="msg out">All set for 8am tomorrow. Reply STOP to opt out.</div>
+          </div>
+        </div>
+        <p class="mock-label">Example conversation with a fictional business. Booking link shown as a placeholder.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <span class="eyebrow">Pricing</span>
+      <h2>Simple monthly plans. Cancel anytime.</h2>
+      <p class="lead">Every plan includes missed-call text-back, web-form replies, AI job questions and owner summaries.</p>
+      <div class="plans">
+        <div class="plan">
+          <h3>Starter</h3>
+          <div class="price">US$49 <small>/ month</small></div>
+          <div class="aud">about A$76 / month</div>
+          <ul>
+            <li>Up to 75 leads a month</li>
+            <li>Missed-call and web-form text-back</li>
+            <li>Callback confirmation or your booking link</li>
+            <li>Owner summary by SMS or email</li>
+          </ul>
+          <a class="btn btn-ghost" href="#TRIAL_LINK_PLACEHOLDER">Start free trial</a>
+        </div>
+        <div class="plan featured">
+          <span class="tag">Most popular</span>
+          <h3>Growth</h3>
+          <div class="price">US$79 <small>/ month</small></div>
+          <div class="aud">about A$122 / month</div>
+          <ul>
+            <li>Up to 200 leads a month</li>
+            <li>Everything in Starter</li>
+            <li>Custom questions and business tone</li>
+            <li>Urgent-lead alerts</li>
+          </ul>
+          <a class="btn btn-primary" href="#TRIAL_LINK_PLACEHOLDER">Start free trial</a>
+        </div>
+        <div class="plan">
+          <h3>Pro</h3>
+          <div class="price">US$99 <small>/ month</small></div>
+          <div class="aud">about A$153 / month</div>
+          <ul>
+            <li>Up to 400 leads a month</li>
+            <li>Everything in Growth</li>
+            <li>Google Calendar booking</li>
+            <li>Done-for-you setup</li>
+          </ul>
+          <a class="btn btn-ghost" href="#TRIAL_LINK_PLACEHOLDER">Start free trial</a>
+        </div>
+      </div>
+      <p class="fine">AUD amounts are approximate, converted at 1 USD = 1.5454 AUD (18 Dec 2026). <span class="placeholder-note">Placeholder links</span></p>
+    </div>
+  </section>
+
+  <section id="faq" class="soft">
+    <div class="wrap">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions trades ask us</h2>
+      <details open><summary>Do I need a new phone number?</summary><p>No. You keep your current business number and forward calls you don't answer to RingBack. Your customers still call the number they know.</p></details>
+      <details><summary>Does RingBack answer the call?</summary><p>No. It lets the unanswered call end, then sends the caller a text straight away so they can tell you what they need.</p></details>
+      <details><summary>Will it quote prices or promise times?</summary><p>No. It only asks about the job, location and urgency, then offers a callback or your booking link. You stay in control of quotes and scheduling.</p></details>
+      <details><summary>What if a customer replies STOP?</summary><p>RingBack stops texting that number straight away and records the opt-out.</p></details>
+      <details><summary>Can I take over the conversation?</summary><p>Yes. You get a summary of each lead and can call or text the customer yourself at any time.</p></details>
+      <details><summary>Which countries does it work in?</summary><p>Australia and the UK at launch. US availability depends on US business-texting registration, which can take several business days.</p></details>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Stop losing jobs to missed calls.</h2>
+      <p>Try RingBack free and see how many missed callers reply.</p>
+      <div class="cta-row" style="justify-content:center">
+        <a class="btn btn-primary" href="#TRIAL_LINK_PLACEHOLDER">Start free trial</a>
+        <a class="btn btn-ghost" href="#DEMO_LINK_PLACEHOLDER">Book a demo</a>
+      </div>
+      <div><span class="placeholder-note">Placeholder links: connect before launch</span></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Sample concept landing page for RingBack, a product idea by Jason Navarrete. Not a live service. Example conversations use fictional businesses.</p>
+    <p>Statistics are quoted from the linked sources. <a href="https://www.invoca.com/reports/the-invoca-home-services-lead-conversion-benchmarks-report-2026" rel="noopener">Invoca 2026</a> &middot; <a href="https://hbr.org/2011/03/the-short-life-of-online-sales-leads" rel="noopener">Harvard Business Review</a></p>
+  </div>
+</footer>
+</body>
+</html>
